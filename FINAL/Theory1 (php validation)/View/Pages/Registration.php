@@ -4,73 +4,99 @@ include "../../Controller/RegistrationController.php";
 
 <!DOCTYPE html>
 <html lang="en-US">
+
 <head>
     <meta charset="UTF-8">
-    <title>PHP Form Validation Example</title>
+    <title>PHP Form Validation</title>
+    <link rel="stylesheet" href="../Design/Design.css">
 </head>
 
 <body>
 
-    <h1>PHP Form Validation Example</h1>
-
-    <p style="color:red;">* required field</p>
+    <h1>PHP Form Validation</h1>
 
     <form method="post" action="">
 
-        <label for="Name">Name:</label>
-        <input type="text" id="Name" name="Name"
-            value="<?php echo htmlspecialchars($Name); ?>">
 
-        <span style="color:red;">
-            <?php echo $NameError; ?>
-        </span>
+        <div class="form-group">
+            <label for="Name">Name:</label>
 
-        <br><br>
+            <div class="input-group">
+                <input type="text" id="Name" name="Name"
+                    value="<?php echo htmlspecialchars($Name); ?>">
 
-        <label for="Email">E-mail:</label>
-        <input type="text" id="Email" name="Email"
-            value="<?php echo htmlspecialchars($Email); ?>">
+                <span class="error">
+                    <?php echo $NameError; ?>
+                </span>
+            </div>
+        </div>
 
-        <span style="color:red;">
-            <?php echo $EmailError; ?>
-        </span>
 
-        <br><br>
+        <div class="form-group">
+            <label for="Email">E-mail:</label>
 
-        <label for="Website">Website:</label>
-        <input type="text" id="Website" name="Website"
-            value="<?php echo htmlspecialchars($Website); ?>">
+            <div class="input-group">
+                <input type="text" id="Email" name="Email"
+                    value="<?php echo htmlspecialchars($Email); ?>">
 
-        <span style="color:red;">
-            <?php echo $WebsiteError; ?>
-        </span>
+                <span class="error">
+                    <?php echo $EmailError; ?>
+                </span>
+            </div>
+        </div>
 
-        <br><br>
 
-        <label for="Comment">Comment:</label>
-        <textarea id="Comment" name="Comment"><?php echo htmlspecialchars($Comment); ?></textarea>
+        <div class="form-group">
+            <label for="Website">Website:</label>
 
-        <br><br>
+            <div class="input-group">
+                <input type="text" id="Website" name="Website"
+                    value="<?php echo htmlspecialchars($Website); ?>">
 
-        Gender:
+                <span class="error">
+                    <?php echo $WebsiteError; ?>
+                </span>
+            </div>
+        </div>
 
-        <input type="checkbox" id="Female" name="Gender[]" value="Female"
-            <?php if (in_array("Female", $Gender)) echo "checked"; ?>>
-        <label for="Female">Female</label>
 
-        <input type="checkbox" id="Male" name="Gender[]" value="Male"
-            <?php if (in_array("Male", $Gender)) echo "checked"; ?>>
-        <label for="Male">Male</label>
+        <div class="form-group">
+            <label for="Comment">Comment:</label>
 
-        <input type="checkbox" id="Other" name="Gender[]" value="Other"
-            <?php if (in_array("Other", $Gender)) echo "checked"; ?>>
-        <label for="Other">Other</label>
+            <div class="input-group">
+                <textarea id="Comment" name="Comment"><?php echo htmlspecialchars($Comment); ?></textarea>
 
-        <span style="color:red;">
-            <?php echo $GenderError; ?>
-        </span>
+                <span class="error">
+                    <?php echo $CommentError; ?>
+                </span>
+            </div>
+        </div>
 
-        <br><br>
+
+        <div class="form-group">
+            <label>Gender:</label>
+
+            <div class="input-group">
+
+                <input type="checkbox" id="Female" name="Gender[]" value="Female"
+                    <?php if (in_array("Female", $Gender)) echo "checked"; ?>>
+                <label for="Female" class="gender-option">Female</label>
+
+                <input type="checkbox" id="Male" name="Gender[]" value="Male"
+                    <?php if (in_array("Male", $Gender)) echo "checked"; ?>>
+                <label for="Male" class="gender-option">Male</label>
+
+                <input type="checkbox" id="Other" name="Gender[]" value="Other"
+                    <?php if (in_array("Other", $Gender)) echo "checked"; ?>>
+                <label for="Other" class="gender-option">Other</label>
+
+                <span class="error">
+                    <?php echo $GenderError; ?>
+                </span>
+
+            </div>
+        </div>
+
 
         <input type="submit" id="submit" value="Submit">
 

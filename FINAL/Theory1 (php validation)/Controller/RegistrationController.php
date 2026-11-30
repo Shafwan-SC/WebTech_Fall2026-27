@@ -7,13 +7,14 @@ function validateName($Name)
         return "* Name is required";
     }
 
-    if (!preg_match("/^[a-zA-Z\s]+$/", $Name))
+    if (!preg_match("/^[a-zA-Z][a-zA-Z .]{2,49}$/", $Name))
     {
-        return "* Only letters and white space allowed";
+        return "* Name must start with a letter";
     }
 
     return "";
 }
+
 
 function validateEmail($Email)
 {
@@ -24,24 +25,34 @@ function validateEmail($Email)
 
     if (!filter_var($Email, FILTER_VALIDATE_EMAIL))
     {
-        return "* Invalid email format";
+        return "* Enter a valid email";
     }
 
     return "";
 }
+
 
 function validateWebsite($Website)
 {
-    if ($Website != "")
+    if ($Website == "")
     {
-        if (!filter_var($Website, FILTER_VALIDATE_URL))
-        {
-            return "* Invalid URL";
-        }
+            return "* Website is required";   
     }
 
     return "";
 }
+
+
+function validateComment($Comment)
+{
+    if ($Comment == "")
+    {
+        return "* Comment is required";
+    }
+
+    return "";
+}
+
 
 function validateGender($Gender)
 {
@@ -63,6 +74,7 @@ $Gender = array();
 $NameError = "";
 $EmailError = "";
 $WebsiteError = "";
+$CommentError = "";
 $GenderError = "";
 
 
@@ -78,12 +90,14 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $NameError = validateName($Name);
     $EmailError = validateEmail($Email);
     $WebsiteError = validateWebsite($Website);
+    $CommentError = validateComment($Comment);
     $GenderError = validateGender($Gender);
 
 
     if ($NameError == "" &&
         $EmailError == "" &&
         $WebsiteError == "" &&
+        $CommentError == "" &&
         $GenderError == "")
     {
         header("Location: Login.php");
